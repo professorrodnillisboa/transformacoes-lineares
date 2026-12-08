@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Transformação Linear | Ciência Maker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="https://cienciamakers.com.br/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav-container">
+            <a href="https://cienciamakers.com.br/" class="logo"><span class="brand-name">Ciência Makers</span></a>
+            
+            <nav class="nav-links">
+                <a href="https://cienciamakers.com.br/" class="nav-link">Início</a>
+                <a href="../../projetos.html" class="nav-link">Projetos Maker</a>
+                <a href="../../professor.html" class="nav-link">Seu Professor</a>
+                <a href="../../jogos.html" class="nav-link">Jogos Educativos</a>
+                <a href="https://cienciamakers.com.br/simulacoes" class="nav-link active">Simulações</a>
+                <a href="../../artigos.html" class="nav-link">Artigos</a>
+                <a href="../../contato.html" class="nav-link">Contato</a>
+            </nav>
+
+            <div class="theme-switch" id="theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="simulation-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-badge">Álgebra Linear</span>
+                    <h1 class="hero-title">Simulador de Transformação Linear</h1>
+                    <p class="hero-description">Explore como matrizes manipulam o espaço. Digite os valores da matriz 2x2 e observe a transformação em tempo real.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="simulation-container">
+            <div class="container">
+                <div class="sim-grid">
+                    <!-- Painel de Controle -->
+                    <div class="control-panel">
+                        <div class="card">
+                            <h3 class="card-title"><i class="fa-solid fa-table-cells"></i> Matriz de Transformação T</h3>
+                            <div class="matrix-input">
+                                <div class="matrix-bracket left"></div>
+                                <div class="matrix-cells">
+                                    <input type="number" id="m00" value="1" step="0.1" class="cell-input" title="a">
+                                    <input type="number" id="m01" value="0" step="0.1" class="cell-input" title="b">
+                                    <input type="number" id="m10" value="0" step="0.1" class="cell-input" title="c">
+                                    <input type="number" id="m11" value="1" step="0.1" class="cell-input" title="d">
+                                </div>
+                                <div class="matrix-bracket right"></div>
+                            </div>
+                            
+                            <div class="matrix-formula">
+                                <span>T</span>
+                                <div class="matrix-bracket-small left"></div>
+                                <div class="vector-cells">
+                                    <span>x</span>
+                                    <span>y</span>
+                                </div>
+                                <div class="matrix-bracket-small right"></div>
+                                <span>=</span>
+                                <div class="matrix-bracket-small left"></div>
+                                <div class="vector-cells">
+                                    <span id="res-x">x'</span>
+                                    <span id="res-y">y'</span>
+                                </div>
+                                <div class="matrix-bracket-small right"></div>
+                            </div>
+
+                            <div class="presets">
+                                <h4 class="preset-title">Templates Rápidos</h4>
+                                <div class="preset-grid">
+                                    <button class="btn-preset" data-matrix="1,0,0,1">Identidade</button>
+                                    <button class="btn-preset" data-matrix="2,0,0,2">Escala (2x)</button>
+                                    <button class="btn-preset" data-matrix="0,-1,1,0">Rotação 90°</button>
+                                    <button class="btn-preset" data-matrix="1,0,0,-1">Reflexão X</button>
+                                    <button class="btn-preset" data-matrix="1,1,0,1">Cisalhamento</button>
+                                    <button class="btn-preset" data-matrix="0,0,0,0">Nula</button>
+                                </div>
+                            </div>
+
+                            <div class="object-selector">
+                                <h4 class="preset-title">Escolha a Figura</h4>
+                                <select id="shape-select" class="input-field">
+                                    <option value="f-shape">Letra 'F'</option>
+                                    <option value="house">Casinha</option>
+                                    <option value="star">Estrela</option>
+                                    <option value="grid">Malha de Pontos</option>
+                                </select>
+                            </div>
+
+                            <div class="toggles">
+                                <label class="toggle-item">
+                                    <input type="checkbox" id="show-vectors" checked>
+                                    <span>Mostrar Base (i, j)</span>
+                                </label>
+                                <label class="toggle-item">
+                                    <input type="checkbox" id="show-eigen" checked>
+                                    <span>Mostrar Autovetores</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visualização -->
+                    <div class="visual-panel">
+                        <div class="canvas-wrapper">
+                            <canvas id="sim-canvas"></canvas>
+                            <div class="coord-info" id="coord-info">X: 0, Y: 0</div>
+                        </div>
+                        <div class="determinant-info">
+                            Determinante: <span id="det-value">1</span>
+                            <span id="det-status" class="det-ok">(O espaço é preservado)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 4rem 0; border-top: 1px solid var(--border); text-align: center;">
+        <div class="container">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2025 Ciência Maker. Simulador de Transformações Lineares.</p>
+        </div>
+    </footer>
+
+    <script src="../../main.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
